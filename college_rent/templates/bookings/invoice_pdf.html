@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page {
+            size: a4 portrait;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        .header {
+            border-bottom: 2px solid #282828;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #282828;
+        }
+        .invoice-title {
+            float: right;
+            font-size: 28px;
+            color: #999;
+        }
+        .details-table {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .details-table td {
+            vertical-align: top;
+            width: 50%;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        .item-table th {
+            background-color: #f5f5f5;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .item-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .total-section {
+            float: right;
+            width: 300px;
+        }
+        .total-row {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .amount-due {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+            border-top: 2px solid #000;
+            padding-top: 10px;
+        }
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="logo">STAYFINDER</span>
+        <span class="invoice-title">INVOICE</span>
+    </div>
+
+    <table class="details-table">
+        <tr>
+            <td>
+                <div class="section-title">Billed To:</div>
+                <strong>{{ booking.user.get_full_name }}</strong><br>
+                {{ booking.user.email }}<br>
+                Phone: {{ booking.phone_number }}
+            </td>
+            <td style="text-align: right;">
+                <div class="section-title">Invoice Details:</div>
+                <strong>Invoice #:</strong> {{ invoice_number }}<br>
+                <strong>Date:</strong> {{ booking.payment_date|date:"F d, Y" }}<br>
+                <strong>Order ID:</strong> #{{ booking.id }}
+            </td>
+        </tr>
+    </table>
+
+    <table class="item-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th style="text-align: center;">Monthly Rent</th>
+                <th style="text-align: center;">Duration</th>
+                <th style="text-align: right;">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Rental Fee</strong><br>
+                    <small>{{ booking.rental_property.title }}</small>
+                </td>
+                <td style="text-align: center;">₹{{ booking.rental_property.rent }}</td>
+                <td style="text-align: center;">{{ booking.duration_months }} Months</td>
+                <td style="text-align: right;">₹{{ booking.rent_total }}</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Advance / Security Deposit</strong><br>
+                    <small>Refundable as per contract terms</small>
+                </td>
+                <td style="text-align: center;">-</td>
+                <td style="text-align: center;">-</td>
+                <td style="text-align: right;">₹{{ booking.rental_property.deposit }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-row">
+            <span style="float: left;">Subtotal:</span>
+            <span style="float: right;">₹{{ booking.total_amount }}</span>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="total-row amount-due">
+            <span style="float: left;">Total Paid:</span>
+            <span style="float: right;">₹{{ booking.total_amount }}</span>
+            <div style="clear: both;"></div>
+        </div>
+    </div>
+
+    <div style="margin-top: 100px;">
+        <div class="section-title">Payment Info:</div>
+        <strong>Status:</strong> PAID<br>
+        <strong>Transaction ID:</strong> {{ booking.transaction_id }}<br>
+        <strong>Method:</strong> Online Payment
+    </div>
+
+    <div class="footer">
+        Thank you for choosing Stayfinder! If you have any questions, contact us at support@stayfinder.com
+    </div>
+</body>
+</html>

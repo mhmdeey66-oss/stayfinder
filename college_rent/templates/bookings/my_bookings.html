@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <h3 class="mb-4">My Bookings</h3>
+
+    {% if bookings %}
+    <div class="row g-4">
+
+        {% for booking in bookings %}
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100 border-0 rounded-4 overflow-hidden" style="transition: transform 0.2s;">
+                <div class="card-body p-4">
+
+                    <!-- Title + Status -->
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="card-title fw-bold mb-1">
+                                {{ booking.rental_property.title }}
+                            </h5>
+                            <small class="text-muted">
+                                {{ booking.rental_property.property_type }} • {{ booking.rental_property.college.name }}
+                            </small>
+                        </div>
+
+                        {% if booking.status == 'PENDING' %}
+                        <span class="badge rounded-pill bg-warning text-dark px-3 mt-1">Pending</span>
+                        {% elif booking.is_expired %}
+                        <span class="badge rounded-pill bg-danger px-3 mt-1">Expired</span>
+                        {% elif booking.status == 'ACCEPTED' %}
+                        <span class="badge rounded-pill bg-success px-3 mt-1">Accepted</span>
+                        {% elif booking.status == 'PAID' %}
+                        <span class="badge rounded-pill bg-primary px-3 mt-1">Paid</span>
+                        {% elif booking.status == 'REJECTED' %}
+                        <span class="badge rounded-pill bg-danger px-3 mt-1">Rejected</span>
+                        {% elif booking.status == 'COMPLETED' %}
+                        <span class="badge rounded-pill bg-info text-dark px-3 mt-1">Completed</span>
+                        {% elif booking.status == 'EXTENDED' %}
+                        <span class="badge rounded-pill bg-secondary px-3 mt-1">Extended</span>
+                        {% else %}
+                        <span class="badge rounded-pill bg-secondary px-3 mt-1">Cancelled</span>
+                        {% endif %}
+                    </div>
+
+                    {% if booking.status == 'ACCEPTED' and not booking.is_expired or booking.status == 'PAID' %}
+                    <div class="alert alert-light border py-2 px-3 mb-3 d-flex align-items-center" style="font-size: 0.9rem; border-radius: 12px;">
+                        <i class="bi bi-calendar-check text-primary me-2 fs-5"></i>
+                        <div>
+                            <span class="text-muted">Checkout:</span> 
+                            <strong class="ms-1">{{ booking.checkout_date }}</strong>
+                            {% if booking.remaining_days > 0 %}
+                            <span class="badge bg-soft-primary text-primary ms-2" style="background-color: rgba(13, 110, 253, 0.1);">{{ booking.remaining_days }} days left</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded-3">
+                                <small class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Monthly Rent</small>
+                                <span class="fw-bold text-dark">₹{{ booking.rental_property.rent }}</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 bg-light rounded-3">
+                                <small class="text-muted d-block" style="font-size: 0.75rem; text-transform: uppercase;">Duration</small>
+                                <span class="fw-bold text-dark">{{ booking.duration_months }} months</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="text-muted" style="font-size: 0.9rem;">Contract Value:</span>
+                        <span class="h5 mb-0 fw-bold text-primary">₹{{ booking.total_amount }}</span>
+                    </div>
+
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="card-footer bg-white p-3 border-top-0 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <div class="d-flex gap-2">
+                        {% if booking.status == 'ACCEPTED' %}
+                            <a href="{% url 'bookings:process_payment' booking.id %}" class="btn btn-sm btn-success rounded-pill px-3">
+                                <i class="bi bi-credit-card me-1"></i> Pay Now
+                            </a>
+                        {% elif booking.status == 'PAID' %}
+                            <button class="btn btn-sm btn-outline-success rounded-pill px-3" disabled>
+                                <i class="bi bi-check-circle-fill me-1"></i> Paid
+                            </button>
+                        {% endif %}
+
+                        {% if booking.status in 'ACCEPTED,PAID,COMPLETED' %}
+                            <a href="{% url 'bookings:download_contract' booking.id %}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                <i class="bi bi-file-earmark-pdf me-1"></i> Contract
+                            </a>
+                        {% endif %}
+
+                        {% if booking.status in 'ACCEPTED,PAID' and booking.remaining_days < 30 %}
+                            <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#extendModal{{ booking.id }}">
+                                <i class="bi bi-plus-circle me-1"></i> Extend Stay
+                            </button>
+                        {% endif %}
+                    </div>
+                    
+                    <a href="{% url 'property_detail' booking.rental_property.id %}"
+                        class="btn btn-sm btn-link text-decoration-none text-dark fw-bold">
+                        View Details <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% if booking.status in 'ACCEPTED,PAID' %}
+        <!-- Extension Modal -->
+        <div class="modal fade" id="extendModal{{ booking.id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 rounded-4 shadow">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title fw-bold">Extend Stay</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form action="{% url 'bookings:extend_booking' booking.id %}" method="POST">
+                        {% csrf_token %}
+                        <div class="modal-body py-4">
+                            <p class="text-muted mb-4">You are requesting to extend your stay at <strong>{{ booking.rental_property.title }}</strong> starting from <strong>{{ booking.checkout_date }}</strong>.</p>
+                            
+                            <label class="form-label fw-bold">How many more months?</label>
+                            <div class="input-group mb-3">
+                                <select name="duration_months" class="form-select rounded-3" required>
+                                    <option value="1">1 Month</option>
+                                    <option value="2">2 Months</option>
+                                    <option value="3">3 Months</option>
+                                    <option value="6">6 Months</option>
+                                    <option value="12">12 Months</option>
+                                </select>
+                            </div>
+                            <div class="alert alert-warning border-0" style="background-color: #fff8eb; font-size: 0.85rem;">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                Extensions require owner approval and will create a new payment request once accepted.
+                            </div>
+                        </div>
+                        <div class="modal-footer border-0 pt-0">
+                            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-dark rounded-pill px-4">Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <!-- Empty state -->
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="bi bi-building-dash text-muted" style="font-size: 4rem;"></i>
+        </div>
+        <h5>No bookings yet</h5>
+        <p class="text-muted">
+            You haven’t booked any stays yet. Start exploring properties near your college.
+        </p>
+        <a href="/" class="btn btn-dark rounded-pill px-4">
+            Explore Properties
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+    }
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    .rounded-4 { border-radius: 1rem !important; }
+</style>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div class="container-fluid py-4" style="background: #f8f9fa;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold text-dark">Advanced Admin Analytics</h1>
+        <a href="{% url 'export_bookings_csv' %}" class="btn btn-success rounded-pill px-4">
+            <i class="fa-solid fa-download me-2"></i> Export All Bookings (CSV)
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <!-- Total Requests -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Total Requests (Today)</div>
+                <div class="display-5 fw-bold text-primary">{{ stats.total.daily }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Total Requests (This Week)</div>
+                <div class="display-5 fw-bold text-info">{{ stats.total.weekly }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Total Requests (This Month)</div>
+                <div class="display-5 fw-bold text-warning">{{ stats.total.monthly }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Total Requests (All Time)</div>
+                <div class="display-5 fw-bold text-dark">{{ stats.total.all_time }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Accepted Requests -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4" style="background: #e8f5e9;">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Accepted (Today)</div>
+                <div class="display-5 fw-bold text-success">{{ stats.accepted.daily }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4" style="background: #e8f5e9;">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Accepted (This Week)</div>
+                <div class="display-5 fw-bold text-success">{{ stats.accepted.weekly }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4" style="background: #e8f5e9;">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Accepted (This Month)</div>
+                <div class="display-5 fw-bold text-success">{{ stats.accepted.monthly }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4" style="background: #e8f5e9;">
+                <div class="text-muted small fw-bold text-uppercase mb-2">Accepted (All Time)</div>
+                <div class="display-5 fw-bold text-success">{{ stats.accepted.all_time }}</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Include FontAwesome if not already there -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= PREMIUM DETAIL LAYOUT ================= -->
+<div class="container mt-4 mb-5">
+
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="javascript:history.back()" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+
+    <!-- 1. GALLERY SECTION (SLIDER) -->
+    <div id="propertyGalleryCarousel" class="carousel slide mb-4 rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            {% for image_obj in property.images.all %}
+            <button type="button" data-bs-target="#propertyGalleryCarousel" data-bs-slide-to="{{ forloop.counter0 }}" 
+                    class="{% if forloop.first %}active{% endif %}" aria-current="true" aria-label="Slide {{ forloop.counter }}"></button>
+            {% endfor %}
+        </div>
+        
+        <div class="carousel-inner">
+            {% if property.images.all %}
+            {% for image_obj in property.images.all %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <img src="{{ image_obj.image.url }}" class="d-block w-100 object-fit-cover property-hero-image-large" 
+                     style="height: 500px;" alt="{{ property.title }}">
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" class="d-block w-100 object-fit-cover property-hero-image-large" 
+                     style="height: 500px;" alt="No Image Available">
+            </div>
+            {% endif %}
+        </div>
+
+        {% if property.images.count > 1 %}
+        <button class="carousel-control-prev" type="button" data-bs-target="#propertyGalleryCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#propertyGalleryCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+        {% endif %}
+    </div>
+
+    <div class="row">
+
+        <!-- 2. LEFT CONTENT (DETAILS) -->
+        <div class="col-lg-8 pe-lg-5">
+
+            <!-- Header -->
+            <div class="mb-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <h1 class="fw-bold mb-0 display-6">{{ property.title }}</h1>
+                    <i class="fa-solid fa-circle-check text-success fs-4" title="Verified Property"></i>
+                </div>
+                <p class="text-muted fs-5 mb-0">
+                    <i class="fa-solid fa-location-dot me-2"></i>{{ property.college.name }} Area
+                    <span class="mx-2">•</span>
+                    {{ property.property_type }}
+                    <span class="mx-2">•</span>
+                    <span class="badge {% if property.gender_preference == 'BOYS' %}bg-info{% elif property.gender_preference == 'GIRLS' %}bg-danger{% else %}bg-secondary{% endif %}">
+                        {{ property.get_gender_preference_display }}
+                    </span>
+                </p>
+            </div>
+
+            <!-- Highlights Strip -->
+            <div class="card border-0 bg-light rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <div class="row g-3 text-center">
+                        <div class="col-4 border-end">
+                            <small class="text-muted d-block fw-bold text-uppercase" style="font-size: 0.65rem;">Type</small>
+                            <span class="fw-bold" style="font-size: 0.85rem;">{{ property.property_type }}</span>
+                        </div>
+                        <div class="col-4 border-end">
+                            <small class="text-muted d-block fw-bold text-uppercase" style="font-size: 0.65rem;">Food</small>
+                            <span class="fw-bold" style="font-size: 0.85rem;">{{ property.get_food_type_display }}</span>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted d-block fw-bold text-uppercase" style="font-size: 0.65rem;">Spaces</small>
+                            <span class="fw-bold {% if property.available_spaces > 0 %}text-success{% else %}text-danger{% endif %}" style="font-size: 0.85rem;">
+                                {{ property.available_spaces }} Left
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Property -->
+            <div class="mb-5">
+                <h3 class="fw-bold mb-3">About This Property</h3>
+                <p class="text-muted lead fs-6" style="line-height: 1.8;">
+                    {{ property.address }}
+                </p>
+                <p class="text-muted">
+                    Experience comfortable living with our premium {{ property.property_type }} accommodations.
+                    Located conveniently close to {{ property.college.name }}, this property offers excellent
+                    connectivity
+                    and modern amenities designed for students and professionals.
+                </p>
+            </div>
+
+            <!-- Amenities -->
+            <div class="mb-5">
+                <h3 class="fw-bold mb-3">Amenities</h3>
+                <div class="row g-3">
+                    {% if property.amenities.all %}
+                    {% for amenity in property.amenities.all %}
+                    <div class="col-md-4 col-6">
+                        <div class="d-flex align-items-center gap-2 p-3 border rounded-3 h-100">
+                            <i class="fa-solid fa-check text-success"></i>
+                            <span class="fw-medium">{{ amenity.name }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p class="text-muted">No specific amenities listed.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. RIGHT SIDEBAR (STICKY BOOKING) -->
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="card shadow border-0 rounded-4 sticky-lg-top p-3" style="top: 100px; z-index: 10;">
+                <div class="card-body">
+
+                    <!-- Price Header -->
+                    <div class="mb-4">
+                        {% if property.available_spaces > 0 %}
+                        <h2 class="fw-bold mb-0">₹{{ property.rent }}<span
+                                class="fs-6 text-muted fw-normal">/month</span></h2>
+                        <p class="text-success small fw-bold mb-0">{{ property.available_spaces }} Spaces Available</p>
+                        {% else %}
+                        <h2 class="fw-bold mb-0 text-muted">₹{{ property.rent }}<span
+                                class="fs-6 fw-normal">/month</span></h2>
+                        <span class="badge bg-danger mt-1">Sold Out</span>
+                        {% endif %}
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Owner Contact (Only after acceptance) -->
+                    {% if accepted_booking %}
+                    <div class="mb-4 p-3 bg-primary bg-opacity-10 rounded-4 border border-primary border-opacity-25">
+                        <h6 class="fw-bold mb-2 text-primary"><i class="fa-solid fa-id-badge me-2"></i>Owner Contact</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem; color: white;">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span class="fw-bold small">{{ property.owner.get_full_name|default:property.owner.username }}</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem; color: white;">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span class="fw-bold small">{{ property.contact_number|default:"No phone provided" }}</span>
+                        </div>
+                        {% if property.owner %}
+                        <a href="{% url 'chat_room' property.owner.id %}" class="btn btn-primary w-100 rounded-pill fw-bold btn-sm py-2">
+                            <i class="fa-solid fa-comments me-2"></i>Chat with Owner
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Breakdown -->
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Security Deposit</span>
+                        <span class="fw-bold">₹{{ property.deposit }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Convenience Fee</span>
+                        <span class="fw-bold">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-muted">Availability</span>
+                        <span class="fw-bold text-dark">Immediate</span>
+                    </div>
+
+                    <!-- Action Button -->
+                    {% if user.is_authenticated and user == property.owner %}
+                    <a href="{% url 'property_bookings' property.id %}" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-5 shadow-sm">
+                        Manage Bookings
+                    </a>
+                    {% elif property.is_suspended %}
+                    <div class="alert alert-danger rounded-4 py-3 mb-0 text-center">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        This property is currently under review and cannot be booked.
+                    </div>
+                    {% elif property.available_spaces > 0 %}
+                    <button type="button" class="btn btn-dark w-100 py-3 rounded-pill fw-bold fs-5 shadow-sm"
+                        data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        Book Now
+                    </button>
+                    {% else %}
+                    <button class="btn btn-secondary w-100 py-3 rounded-pill fw-bold fs-5" disabled>
+                        Sold Out
+                    </button>
+                    {% endif %}
+
+                    <div class="text-center mt-3">
+                        <button type="button" class="btn btn-link text-danger text-decoration-none small fw-bold" 
+                            data-bs-toggle="modal" data-bs-target="#reportModal">
+                            <i class="fa-solid fa-flag me-1"></i> Report this property
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-2">
+                        <small class="text-muted">
+                            <i class="fa-solid fa-shield-halved me-1"></i>
+                            Secure booking with transparent pricing
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= BOOKING FORM MODAL ================= -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-4 rounded-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="modal-title fw-bold">Confirm Your Booking</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form action="{% url 'bookings:create_booking' property.id %}" method="post" id="bookingForm"
+                    data-rent="{{ property.rent }}" data-deposit="{{ property.deposit }}">
+                    {% csrf_token %}
+
+                    <!-- Cosmetic fields to match screenshot -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" name="phone_number" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+
+                    <!-- Actual Functional Fields -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Move-in Date <span class="text-danger">*</span></label>
+                        <input type="date" name="start_date" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Rental Duration</label>
+                        <select name="duration_months" class="form-select" id="durationSelect" required>
+                            <option value="6" selected>6 Months</option>
+                            <option value="1">1 Month</option>
+                            <option value="3">3 Months</option>
+                            <option value="12">12 Months</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Additional Message (Optional)</label>
+                        <textarea name="additional_message" class="form-control" rows="3" placeholder="Any special requests..."></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0 fw-bold">Total Amount Due</h5>
+                        <h4 class="mb-0 fw-bold" id="totalAmountDisplay">₹{{ property.rent }}</h4>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 py-3 rounded-pill fw-bold">
+                        Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= REPORT MODAL ================= -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-4 rounded-4 shadow-lg border-0">
+            <div class="modal-header border-0 pb-0">
+                <h4 class="fw-bold">Report Property</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small mb-4">If you believe this property listing is fraudulent or contains inaccurate information, please let us know.</p>
+                
+                <form action="{% url 'report_property' property.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Reason for reporting</label>
+                        <select name="reason" class="form-select" required>
+                            <option value="" selected disabled>Select a reason</option>
+                            <option value="FRAUD">Fraudulent Activity</option>
+                            <option value="INACCURATE">Inaccurate Information</option>
+                            <option value="BEHAVIOR">Improper Behavior</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Details</label>
+                        <textarea name="description" class="form-control" rows="4" placeholder="Please provide more details about your concern..." required></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-light w-100 py-2 rounded-pill fw-bold" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger w-100 py-2 rounded-pill fw-bold">Submit Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SUCCESS MODAL ================= -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-5 text-center rounded-4 border-0 shadow">
+            <div class="mb-3">
+                <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle"
+                    style="width: 80px; height: 80px;">
+                    <i class="fa-solid fa-check text-success fs-1"></i>
+                </div>
+            </div>
+
+            <h2 class="fw-bold mb-3">Booking Confirmed!</h2>
+            <p class="text-muted mb-4">
+                Your booking request has been submitted successfully. The landlord will contact you shortly to confirm
+                the details.
+            </p>
+
+            <a href="/" class="btn btn-dark w-100 py-3 rounded-pill fw-bold">
+                Back to Home
+            </a>
+
+            <button type="button" class="btn btn-link text-muted mt-3 text-decoration-none" data-bs-dismiss="modal">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .property-hero-image-large {
+        height: 500px;
+    }
+    @media (max-width: 768px) {
+        .property-hero-image-large {
+            height: 300px !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Success Modal
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('booking_success') === 'true') {
+            var successModalEle = document.getElementById('successModal');
+            if (successModalEle) {
+                var successModal = new bootstrap.Modal(successModalEle);
+                successModal.show();
+            }
+        }
+
+        // Dynamic Total Calculation
+        const bookingForm = document.getElementById('bookingForm');
+        const durationSelect = document.getElementById('durationSelect');
+        const totalAmountDisplay = document.getElementById('totalAmountDisplay');
+
+        if (bookingForm && durationSelect && totalAmountDisplay) {
+            const rent = parseFloat(bookingForm.dataset.rent) || 0;
+            const deposit = parseFloat(bookingForm.dataset.deposit) || 0;
+
+            function calculateTotal() {
+                // Initial payment is always 1 month rent + deposit, regardless of duration
+                const total = rent + deposit;
+                totalAmountDisplay.textContent = '₹' + total.toLocaleString('en-IN');
+            }
+
+            durationSelect.addEventListener('change', calculateTotal);
+            calculateTotal(); // Run once on load
+        }
+    });
+</script>
+{% endblock %}

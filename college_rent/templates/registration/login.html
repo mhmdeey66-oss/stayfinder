@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    /* Page background */
+    body {
+        background: linear-gradient(rgba(0, 0, 0, 0.55),
+                rgba(0, 0, 0, 0.55)),
+            url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267") center / cover no-repeat fixed;
+    }
+
+    /* Center card vertically */
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Login card */
+    .login-card {
+        border-radius: 16px;
+        border: none;
+        backdrop-filter: blur(6px);
+    }
+
+    .login-card .card-body {
+        padding: 2.5rem;
+    }
+
+    /* Title */
+    .login-title {
+        font-weight: 700;
+        letter-spacing: .5px;
+    }
+
+    /* Inputs */
+    .form-control {
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #212529;
+    }
+
+    /* Button */
+    .btn-login {
+        border-radius: 10px;
+        padding: 0.65rem;
+        font-weight: 600;
+    }
+
+    /* Error alert */
+    .alert {
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+    <div class="col-md-5 col-lg-4">
+
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+            </a>
+        </div>
+
+        <div class="card shadow-lg login-card">
+            <div class="card-body">
+
+                <h3 class="text-center mb-4 login-title">
+                    Login to StayFinder
+                </h3>
+
+                {% if form.errors %}
+                <div class="alert alert-danger text-center">
+                    Invalid username or password
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter your username"
+                            required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter your password"
+                            required>
+                    </div>
+
+                    <!-- Next redirect -->
+                    {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-dark w-100 btn-login">
+                        Login
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0">Don't have an account?</p>
+                    <a href="{% url 'register' %}" class="text-decoration-none fw-bold text-dark">
+                        Create an account
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

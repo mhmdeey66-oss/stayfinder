@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-5">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold display-4">Help & Safety</h1>
+                <p class="text-muted lead">Everything you need to know about using StayFinder safely and effectively.</p>
+            </div>
+
+            <!-- Support Categories -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+                        <i class="fa-solid fa-magnifying-glass text-primary fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Finding Stays</h5>
+                        <p class="small text-muted mb-0">Learn how to search and filter properties near your college.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+                        <i class="fa-solid fa-credit-card text-success fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Payments</h5>
+                        <p class="small text-muted mb-0">Information about security deposits, rent, and safe transactions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 text-center">
+                        <i class="fa-solid fa-user-shield text-danger fa-2x mb-3"></i>
+                        <h5 class="fw-bold">Trust & Safety</h5>
+                        <p class="small text-muted mb-0">How we verify owners and how you can stay safe during visits.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQs -->
+            <div class="mb-5">
+                <h2 class="fw-bold mb-4">Frequently Asked Questions</h2>
+                <div class="accordion accordion-flush" id="faqAccordion">
+                    <div class="accordion-item border rounded-4 mb-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Is StayFinder free for students?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Yes, browsing and connecting with owners is completely free for students. We don't charge any brokerage or hidden fees.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border rounded-4 mb-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                How do I know if a property is legitimate?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Every property on StayFinder is manually reviewed by our moderation team. We check for consistent data, verify owner contact numbers, and monitor user reports to keep the platform safe.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border rounded-4 mb-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                What should I do if I encounter a fraudulent listing?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                You can use the "Report Property" button on any property detail page. Our team investigates every report within 24 hours and takes necessary action, including suspending fraudulent accounts.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="bg-primary bg-opacity-10 rounded-4 p-5 text-center">
+                <h3 class="fw-bold mb-3">Still have questions?</h3>
+                <p class="text-muted mb-4">Our support team is here to help you 24/7 with any issues you might face.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="mailto:support@stayfinder.com" class="btn btn-primary rounded-pill px-4">
+                        <i class="fa-solid fa-envelope me-2"></i>Email Support
+                    </a>
+                    <a href="#" class="btn btn-dark rounded-pill px-4">
+                        <i class="fa-solid fa-comments me-2"></i>Live Chat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <!-- Back Button -->
+    <div class="text-start mb-4">
+        <a href="javascript:history.back()" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+
+    <div class="py-5">
+        <div class="mb-4">
+            <i class="fa-solid fa-rocket fa-5x text-primary opacity-25"></i>
+        </div>
+        <h1 class="fw-bold mb-3">{{ page_name }}</h1>
+        <p class="text-muted lead mb-5">We're currently building this section of StayFinder. Check back soon for updates!</p>
+        <a href="/" class="btn btn-dark btn-lg rounded-pill px-5">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

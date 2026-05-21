@@ -1,0 +1,11 @@
+{% for message in chat_messages %}
+<div class="d-flex {% if message.sender == user %}justify-content-end{% else %}justify-content-start{% endif %} mb-3">
+    <div class="max-60 p-3 rounded-4 shadow-sm {% if message.sender == user %}bg-primary text-white{% else %}bg-light text-dark{% endif %}"
+         style="max-width: 70%;">
+        <div>{{ message.content }}</div>
+        <div class="small mt-1 {% if message.sender == user %}text-white-50{% else %}text-muted{% endif %}" style="font-size: 0.7rem;">
+            {{ message.timestamp|date:"H:i" }}
+        </div>
+    </div>
+</div>
+{% endfor %}

@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{% url 'manage_properties' %}" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Properties
+        </a>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Booking Requests</h2>
+            <p class="text-muted mt-1">{{ property.title }}</p>
+        </div>
+    </div>
+
+    {% if bookings %}
+    <!-- Desktop Table View -->
+    <div class="card shadow-sm border-0 rounded-4 d-none d-lg-block">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-borderless align-middle mb-0">
+                    <thead class="bg-light text-muted">
+                        <tr>
+                            <th class="ps-4">User</th>
+                            <th>Phone</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Duration</th>
+                            <th>Message</th>
+                            <th>Total Rent</th>
+                            <th>Status</th>
+                            <th>Requested On</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr class="border-bottom">
+                            <td class="ps-4">
+                                <div class="fw-bold">{{ booking.user.first_name }} {{ booking.user.last_name }}</div>
+                                <div class="text-muted small">{{ booking.user.email }}</div>
+                            </td>
+                            <td>{{ booking.phone_number|default:"-" }}</td>
+                            <td>{{ booking.start_date|date:"M d, Y" }}</td>
+                            <td>{{ booking.calculated_checkout_date|date:"M d, Y" }}</td>
+                            <td>{{ booking.duration_months }} month{{ booking.duration_months|pluralize }}</td>
+                            <td class="text-muted small" style="max-width: 240px;">
+                                {{ booking.additional_message|default:"-"|truncatechars:80 }}
+                            </td>
+                            <td class="fw-bold text-success">₹{{ booking.total_amount }}</td>
+                            <td>
+                                {% if booking.is_expired %}
+                                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2">Expired</span>
+                                {% elif booking.status == 'PAID' or booking.is_paid %}
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">Paid</span>
+                                {% elif booking.status == 'PENDING' %}
+                                <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3 py-2">Pending</span>
+                                {% elif booking.status == 'ACCEPTED' %}
+                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">Accepted</span>
+                                {% elif booking.status == 'REJECTED' %}
+                                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-2">Rejected</span>
+                                {% else %}
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3 py-2">Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted small">{{ booking.created_at|date:"M d, Y" }}</td>
+                            <td class="text-end pe-4">
+                                {% if booking.status == 'PENDING' %}
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <a href="{% url 'accept_booking' booking.id %}" class="btn btn-sm btn-success"><i class="fa-solid fa-check"></i> Accept</a>
+                                    <a href="{% url 'reject_booking' booking.id %}" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-xmark"></i> Reject</a>
+                                </div>
+                                {% elif booking.status == 'ACCEPTED' or booking.status == 'PAID' or booking.is_paid %}
+                                <div class="d-flex gap-2 justify-content-end align-items-center">
+                                    <a href="{% url 'chat_room' booking.user.id %}" class="btn btn-sm btn-outline-primary rounded-pill">
+                                        <i class="fa-solid fa-comments me-1"></i> Chat
+                                    </a>
+                                    {% if booking.status == 'PAID' or booking.is_paid %}
+                                    <span class="badge bg-soft-primary text-primary small border-0 py-1" style="background-color: rgba(13, 110, 253, 0.1);">Verified Paid</span>
+                                    {% else %}
+                                    <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </div>
+                                {% else %}
+                                <span class="text-muted small">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="d-lg-none">
+        {% for booking in bookings %}
+        <div class="card shadow-sm border-0 rounded-4 mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="fw-bold fs-5">{{ booking.user.first_name }} {{ booking.user.last_name }}</div>
+                        <div class="text-muted small">{{ booking.user.email }}</div>
+                    </div>
+                    {% if booking.status == 'PAID' or booking.is_paid %}
+                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">Paid</span>
+                    {% elif booking.status == 'PENDING' %}
+                    <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3 py-2">Pending</span>
+                    {% elif booking.status == 'ACCEPTED' %}
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2">Accepted</span>
+                    {% endif %}
+                </div>
+                
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <small class="text-muted d-block">Start Date</small>
+                        <span class="fw-medium">{{ booking.start_date|date:"d M Y" }}</span>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Total Rent</small>
+                        <span class="fw-bold text-success">₹{{ booking.total_amount }}</span>
+                    </div>
+                </div>
+
+                {% if booking.additional_message %}
+                <div class="mb-3">
+                    <small class="text-muted d-block">Message</small>
+                    <div class="small">{{ booking.additional_message }}</div>
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2">
+                    {% if booking.status == 'PENDING' %}
+                        <a href="{% url 'accept_booking' booking.id %}" class="btn btn-success flex-grow-1 py-2 rounded-pill"><i class="fa-solid fa-check me-2"></i>Accept</a>
+                        <a href="{% url 'reject_booking' booking.id %}" class="btn btn-outline-danger flex-grow-1 py-2 rounded-pill"><i class="fa-solid fa-xmark me-2"></i>Reject</a>
+                    {% elif booking.status == 'ACCEPTED' or booking.status == 'PAID' or booking.is_paid %}
+                        <a href="{% url 'chat_room' booking.user.id %}" class="btn btn-outline-primary flex-grow-1 py-2 rounded-pill">
+                            <i class="fa-solid fa-comments me-2"></i>Chat
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+        <div class="mb-3 text-muted">
+            <i class="fa-solid fa-clipboard-user fa-4x mb-3 text-secondary opacity-50"></i>
+        </div>
+        <h4 class="fw-bold">No Booking Requests Yet</h4>
+        <p class="text-muted">When students book your property, their requests will appear here.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

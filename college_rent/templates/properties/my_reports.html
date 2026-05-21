@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 text-start">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">My Property Reports</h2>
+                    <p class="text-muted">Track the status of the issues you've reported.</p>
+                </div>
+                <a href="/" class="btn btn-outline-dark rounded-pill px-4">
+                    <i class="fa-solid fa-plus me-2"></i>New Report
+                </a>
+            </div>
+
+            {% if reports %}
+            <div class="row g-4">
+                {% for r in reports %}
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="row g-0">
+                            <!-- Status Side Bar -->
+                            <div class="col-md-1 {% if r.is_reviewed %}bg-success{% else %}bg-warning{% endif %} d-none d-md-flex flex-column align-items-center justify-content-center text-white" style="min-height: 100%;">
+                                <i class="fa-solid {% if r.is_reviewed %}fa-check-circle{% else %}fa-clock{% endif %} fa-xl"></i>
+                            </div>
+
+                            <div class="col-md-11">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <h5 class="fw-bold mb-1">{{ r.property.title }}</h5>
+                                            <span class="badge {% if r.reason == 'FRAUD' %}bg-danger{% else %}bg-warning text-dark{% endif %} rounded-pill px-3">
+                                                {{ r.get_reason_display }}
+                                            </span>
+                                            {% if r.is_reviewed %}
+                                            <span class="badge bg-success rounded-pill px-3">Reviewed</span>
+                                            {% else %}
+                                            <span class="badge bg-light border text-muted rounded-pill px-3">Awaiting Review</span>
+                                            {% endif %}
+                                        </div>
+                                        <small class="text-muted">{{ r.created_at|date:"M d, Y" }}</small>
+                                    </div>
+
+                                    <div class="bg-light p-3 rounded-3 mb-3 border-start border-4 border-muted">
+                                        <div class="small fw-bold text-muted text-uppercase mb-1">Your Report:</div>
+                                        <p class="mb-0 text-muted">{{ r.description }}</p>
+                                    </div>
+
+                                    {% if r.is_reviewed %}
+                                    <div class="bg-primary bg-opacity-10 p-4 rounded-4 border border-primary border-opacity-10">
+                                        <div class="d-flex align-items-center gap-2 mb-2 text-primary">
+                                            <i class="fa-solid fa-reply-all"></i>
+                                            <span class="fw-bold text-uppercase small">Admin Feedback:</span>
+                                        </div>
+                                        <p class="mb-0 fw-medium text-dark" style="line-height: 1.6;">
+                                            {{ r.admin_feedback|default:"Action has been taken on this property. Thank you for helping keep the marketplace safe." }}
+                                        </p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm border mt-4">
+                <div class="mb-4 text-muted opacity-25">
+                    <i class="fa-solid fa-flag fa-5x"></i>
+                </div>
+                <h4 class="fw-bold">No reports submitted</h4>
+                <p class="text-muted">You haven't reported any fraudulent or inaccurate properties yet.</p>
+                <a href="/" class="btn btn-dark rounded-pill px-4 mt-2">Start Browsing</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

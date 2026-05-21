@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: 85vh;
+        background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
+            url("https://images.unsplash.com/photo-1505691938895-1758d7feb511") center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        color: #fff;
+    }
+
+    .search-box {
+        background: #fff;
+        border-radius: 14px;
+        padding: 1rem;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+    }
+
+    .property-card {
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform .2s ease;
+    }
+
+    .property-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-box {
+        background: #fff;
+        border-radius: 18px;
+        padding: 2rem;
+        height: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    }
+
+    .cta {
+        background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+            url("https://images.unsplash.com/photo-1560185127-6ed189bf02f4") center/cover no-repeat;
+        border-radius: 28px;
+        padding: 5rem 2rem;
+        color: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="container text-center">
+        <h1 class="fw-bold display-5">
+            Find Your Perfect Home Away From Home
+        </h1>
+        <p class="lead">
+            Discover PGs, Hostels, and Homes near your college
+        </p>
+
+        <form method="get" class="search-box mt-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-9">
+                    <select name="college" class="form-select" onchange="this.form.submit()">
+                        <option value="">Select College</option>
+                        {% for college in colleges %}
+                        <option value="{{ college.id }}" {% if selected_college and selected_college.id == college.id %}
+                            selected {% endif %}>
+                            {{ college.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-dark w-100">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- ================= PROPERTIES ================= -->
+{% if selected_college %}
+<section class="container my-5">
+    <h2 class="fw-bold mb-4">
+        Properties near {{ selected_college.name }}
+    </h2>
+
+    <div class="row g-4">
+        {% for property in properties %}
+        <div class="col-md-4">
+            <div class="card property-card h-100 shadow-sm">
+
+                <div id="carousel-{{ property.id }}" class="carousel slide" data-bs-interval="false">
+                    <div class="carousel-inner">
+                        {% if property.images.all %}
+                        {% for image_obj in property.images.all %}
+                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                            <img src="{{ image_obj.image.url }}" class="card-img-top"
+                                style="height:220px; object-fit:contain; background-color: #f8f9fa;"
+                                alt="{{ property.title }}">
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" class="card-img-top"
+                                style="height:220px; object-fit:contain; background-color: #f8f9fa;" alt="No image">
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if property.images.count > 1 %}
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ property.id }}"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ property.id }}"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <h5>{{ property.title }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <p class="text-muted mb-0">{{ property.property_type }}</p>
+                        {% if property.is_available %}
+                        <span class="badge bg-success">Available</span>
+                        {% else %}
+                        <span class="badge bg-danger">Sold Out</span>
+                        {% endif %}
+                        <span class="badge {% if property.gender_preference == 'BOYS' %}bg-info{% elif property.gender_preference == 'GIRLS' %}bg-danger{% else %}bg-secondary{% endif %}">
+                            {{ property.get_gender_preference_display }}
+                        </span>
+                    </div>
+                    <p class="fw-bold">₹{{ property.rent }}/month</p>
+                    <a href="{% url 'property_detail' property.id %}"
+                        class="btn {% if property.is_available %}btn-outline-dark{% else %}btn-secondary{% endif %} btn-sm">
+                        {% if property.is_available %}View Details{% else %}View (Sold Out){% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No properties available.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="container my-5 text-center">
+    <p class="text-muted">Why Choose Us</p>
+    <h2 class="fw-bold mb-5">Rent Smarter with Automated Features</h2>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="feature-box">
+                <h5>Offline Viewing</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-box">
+                <h5>Auto Rent Payments</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-box">
+                <h5>2km Radius Search</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-box">
+                <h5>Transparent Fees</h5>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="container my-5">
+    <div class="cta text-center">
+        <h2 class="fw-bold">Ready to find your perfect stay?</h2>
+        <p class="lead">Start exploring verified properties today</p>
+        <a href="#" class="btn btn-dark btn-lg mt-3">Get Started Free</a>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+
+<!-- ================= WELCOME MODAL ================= -->
+{% if not user.is_authenticated %}
+<div class="modal fade" id="welcomeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg p-3">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center pt-0 pb-4">
+                <div class="mb-3">
+                    <span class="fw-bold text-primary fs-5">StayFinder</span>
+                </div>
+
+                <h3 class="fw-bold mb-2">Sign in, save money</h3>
+                <p class="text-muted mb-4">
+                    Sign in to save 10% or more with a free StayFinder membership
+                </p>
+
+                <div class="d-grid gap-2">
+                    <a href="{% url 'login' %}" class="btn btn-primary py-2 fw-bold">
+                        Sign in or register
+                    </a>
+                </div>
+
+                <div class="mt-3">
+                    <button type="button" class="btn btn-link text-decoration-none text-muted btn-sm"
+                        data-bs-dismiss="modal">
+                        Maybe later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Show welcome modal after a small delay for better UX
+        setTimeout(function () {
+            var welcomeModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+            welcomeModal.show();
+        }, 1000);
+    });
+</script>
+{% endif %}
+
+{% endblock %}

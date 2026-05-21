@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                    <h2 class="fw-bold"><i class="fa-solid fa-inbox text-primary me-2"></i>Inbox</h2>
+                    <p class="text-muted">Manage your conversations with owners and renters.</p>
+                </div>
+                <div class="card-body p-0">
+                    {% if chat_users %}
+                    <div class="list-group list-group-flush">
+                        {% for other_user in chat_users %}
+                        <a href="{% url 'chat_room' other_user.id %}" class="list-group-item list-group-item-action p-4 border-start-0 border-end-0">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <span class="fw-bold">{{ other_user.username|make_list|first|upper }}</span>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 fw-bold">{{ other_user.first_name }} {{ other_user.last_name|default:other_user.username }}</h6>
+                                    <p class="mb-0 text-muted small">Click to continue your conversation</p>
+                                </div>
+                                <div>
+                                    <i class="fa-solid fa-chevron-right text-muted small"></i>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fa-solid fa-comments text-muted fa-4x mb-3 opacity-25"></i>
+                        <h5 class="text-muted">No conversations yet</h5>
+                        <p class="text-muted px-4">Your chat history with owners or renters will appear here after a booking is accepted.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

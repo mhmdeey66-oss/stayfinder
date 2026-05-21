@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title text-center mb-4">
+                    🎓 Select Your College
+                </h2>
+
+                {% if colleges %}
+                    <ul class="list-group">
+                        {% for college in colleges %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <strong>{{ college.name }}</strong>
+                                    <br>
+                                    <small class="text-muted">{{ college.city }}</small>
+                                </span>
+
+                                <a href="{% url 'property_list' college.id %}"
+                                   class="btn btn-sm btn-primary">
+                                    View Properties
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-warning text-center">
+                        No colleges available.
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

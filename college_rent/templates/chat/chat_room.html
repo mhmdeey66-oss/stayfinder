@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{% url 'inbox' %}" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Inbox
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden chat-box" style="height: 80vh;">
+                <!-- Chat Header -->
+                <div class="card-header bg-dark text-white p-3 d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                            <span class="fw-bold">{{ other_user.username|make_list|first|upper }}</span>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">{{ other_user.first_name }} {{ other_user.last_name|default:other_user.username }}</h6>
+                            <small class="text-white-50">{% if other_user.profile.phone_number %}{{ other_user.profile.phone_number }}{% else %}Live Chat{% endif %}</small>
+                        </div>
+                    </div>
+                    <a href="{% url 'inbox' %}" class="btn btn-outline-light btn-sm rounded-pill">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- Message Display Area -->
+                <div id="chat-messages" class="card-body p-4 overflow-auto" 
+                     style="background-color: #f0f2f5;"
+                     hx-get="{% url 'get_messages' other_user.id %}" 
+                     hx-trigger="every 5s"
+                     hx-swap="innerHTML">
+                    {% include "chat/message_list.html" %}
+                </div>
+
+                <!-- Chat Footer / Input -->
+                <div class="card-footer bg-white border-0 p-3">
+                    <form hx-post="{% url 'send_message' other_user.id %}" 
+                          hx-target="#chat-messages" 
+                          hx-swap="innerHTML"
+                          hx-on::after-request="this.reset(); document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <input type="text" name="content" class="form-control rounded-pill-start border-light bg-light px-4" 
+                                   placeholder="Type a message..." required autocomplete="off">
+                            <button class="btn btn-primary rounded-pill-end px-4" type="submit">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom scrollbar for message area */
+    #chat-messages::-webkit-scrollbar {
+        width: 6px;
+    }
+    #chat-messages::-webkit-scrollbar-thumb {
+        background-color: rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+    #chat-messages {
+        scroll-behavior: smooth;
+    }
+
+    /* Mobile Full-Screen Chat */
+    @media (max-width: 576px) {
+        .container.py-5 {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            max-width: 100%;
+        }
+        .row.justify-content-center {
+            margin: 0;
+        }
+        .col-md-8.col-lg-6 {
+            padding: 0;
+        }
+        .card.chat-box {
+            height: 100vh !important;
+            border-radius: 0 !important;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-header {
+            border-radius: 0 !important;
+        }
+        #chat-messages {
+            flex-grow: 1;
+        }
+        .card-footer {
+            padding-bottom: env(safe-area-inset-bottom, 15px) !important;
+        }
+    }
+</style>
+
+<script>
+    // Auto-scroll to bottom on load
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatWindow = document.getElementById('chat-messages');
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    });
+
+    // Auto-scroll on HTMX update
+    document.body.addEventListener('htmx:afterSwap', function(evt) {
+        if (evt.detail.target.id === 'chat-messages') {
+            const chatWindow = document.getElementById('chat-messages');
+             chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}

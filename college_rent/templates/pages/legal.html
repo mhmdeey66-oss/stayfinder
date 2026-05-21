@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-5">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-5">
+                <h1 class="fw-bold mb-4">
+                    {% if page_type == 'terms' %}
+                        Terms of Service
+                    {% else %}
+                        Privacy Policy
+                    {% endif %}
+                </h1>
+                <p class="text-muted small mb-5 border-bottom pb-4">Last Updated: April 20, 2026</p>
+
+                <div class="legal-content text-secondary" style="line-height: 1.8;">
+                    {% if page_type == 'terms' %}
+                        <h4 class="text-dark fw-bold mb-3">1. Acceptance of Terms</h4>
+                        <p>By accessing and using StayFinder, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">2. User Responsibilities</h4>
+                        <p>Users are responsible for maintaining the confidentiality of their accounts. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">3. Property Listings</h4>
+                        <p>Owners are responsible for the accuracy of their property listings. StayFinder reserves the right to remove any listing that violates our community guidelines or is found to be fraudulent.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">4. Limitation of Liability</h4>
+                        <p>StayFinder is a platform that connects students with property owners. We are not responsible for any disputes that arise between the parties, nor for the condition of the physical properties.</p>
+                    {% else %}
+                        <h4 class="text-dark fw-bold mb-3">1. Information We Collect</h4>
+                        <p>We collect information you provide directly to us when you create an account, such as your name, email address, and phone number. We also collect information about the properties you view or book.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">2. How We Use Information</h4>
+                        <p>We use the information we collect to provide, maintain, and improve our services, including to facilitate communication between tenants and owners and to send you rent reminders.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">3. Sharing of Information</h4>
+                        <p>We share your contact information with property owners only when you initiate a booking request or a chat. We do not sell your personal data to third parties.</p>
+
+                        <h4 class="text-dark fw-bold mt-4 mb-3">4. Security</h4>
+                        <p>We take reasonable measures to help protect information about you from loss, theft, misuse, and unauthorized access. All transaction data is encrypted securely.</p>
+                    {% endif %}
+
+                    <div class="bg-light p-4 rounded-4 mt-5">
+                        <p class="mb-0 small text-muted"><strong>Disclaimer:</strong> This is a sample legal document provided for demonstration purposes. Please consult with a legal professional before using it for a live commercial application.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

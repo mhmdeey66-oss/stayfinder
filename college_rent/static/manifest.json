@@ -1,0 +1,16 @@
+{
+  "name": "StayFinder",
+  "short_name": "StayFinder",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#212529",
+  "description": "Premium student accommodation finder.",
+  "icons": [
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

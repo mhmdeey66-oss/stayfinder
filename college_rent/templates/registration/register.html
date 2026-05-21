@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    /* Page background */
+    body {
+        background: linear-gradient(rgba(0, 0, 0, 0.55),
+                rgba(0, 0, 0, 0.55)),
+            url("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267") center / cover no-repeat fixed;
+    }
+
+    /* Center card vertically */
+    .auth-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Card */
+    .auth-card {
+        border-radius: 16px;
+        border: none;
+        backdrop-filter: blur(6px);
+    }
+
+    .auth-card .card-body {
+        padding: 2.5rem;
+    }
+
+    /* Title */
+    .auth-title {
+        font-weight: 700;
+        letter-spacing: .5px;
+    }
+
+    /* Inputs */
+    .form-control {
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: #212529;
+    }
+
+    /* Button */
+    .btn-auth {
+        border-radius: 10px;
+        padding: 0.65rem;
+        font-weight: 600;
+    }
+
+    /* Errors */
+    .errorlist {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 1rem;
+        color: #dc3545;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+    <div class="col-md-5 col-lg-4">
+
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+            </a>
+        </div>
+
+        <div class="card shadow-lg auth-card">
+            <div class="card-body">
+
+                <h3 class="text-center mb-4 auth-title">
+                    Create your StayFinder account
+                </h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                        {{ error }}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ field.errors.0 }}
+                        </div>
+                        {% endif %}
+                        {% if field.help_text and field.name != "password" %}
+                        <div class="form-text small text-muted">{{ field.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-dark w-100 btn-auth mt-3">
+                        Register
+                    </button>
+                </form>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                    Already have an account?
+                    <a href="{% url 'login' %}" class="text-decoration-none fw-semibold">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

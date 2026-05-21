@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page {
+            size: a4 portrait;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+        .title {
+            font-size: 24pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 14pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .content {
+            font-size: 12pt;
+        }
+        .highlight {
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 10pt;
+            color: #777;
+        }
+        .signature-section {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .signature-box {
+            width: 45%;
+            border-top: 1px solid #000;
+            text-align: center;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">Rental Agreement</div>
+        <div>StayFinder - Safe & Easy Stays</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Declaration</div>
+        <div class="content">
+            This document serves as a formal rental contract between the property owner and the tenant.
+            <br><br>
+            It is hereby certified that <span class="highlight">{{ booking.user.get_full_name|default:booking.user.username }}</span> 
+            rents the property known as <span class="highlight">{{ booking.rental_property.title }}</span> 
+            for a duration of <span class="highlight">{{ booking.duration_months }} months</span>.
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Property Details</div>
+        <div class="content">
+            <strong>Address:</strong> {{ booking.rental_property.address }}<br>
+            <strong>Property Type:</strong> {{ booking.rental_property.property_type }}<br>
+            <strong>College Nearby:</strong> {{ booking.rental_property.college.name }}
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Rental Terms</div>
+        <div class="content">
+            <strong>Start Date:</strong> {{ booking.start_date }}<br>
+            <strong>Checkout Date:</strong> {{ booking.checkout_date }}<br>
+            <strong>Monthly Rent:</strong> ₹{{ booking.rental_property.rent }}<br>
+            <strong>Stay Duration:</strong> {{ booking.duration_months }} Months<br>
+            <strong>Total Rent:</strong> ₹{{ booking.rent_total }}<br>
+            <strong>Security Deposit (Advance):</strong> ₹{{ booking.rental_property.deposit }}<br>
+            <hr style="border: 0.5px solid #eee;">
+            <strong>Total Contract Value:</strong> ₹{{ booking.total_amount }}
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Terms & Conditions</div>
+        <div class="content" style="font-size: 10pt;">
+            1. The tenant agrees to pay the monthly rent on or before the due date.<br>
+            2. The deposit is refundable at the end of the stay, subject to property inspection.<br>
+            3. Any damage to the property caused by the tenant will be deducted from the deposit.<br>
+            4. The tenant must adhere to the rules and regulations of the property.
+        </div>
+    </div>
+
+    <div class="footer">
+        Generated on {{ today }} | Booking ID: #{{ booking.id }}
+    </div>
+
+    <div class="signature-section" style="margin-top: 100px;">
+        <table style="width: 100%;">
+            <tr>
+                <td style="width: 50%; border-top: 1px solid #000; text-align: center; padding-top: 10px;">
+                    Owner Signature
+                </td>
+                <td style="width: 50%; border-top: 1px solid #000; text-align: center; padding-top: 10px;">
+                    Tenant Signature ({{ booking.user.username }})
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

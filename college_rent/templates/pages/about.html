@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-dark text-white py-5 mb-5 position-relative overflow-hidden">
+    <!-- Decor -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-25" 
+         style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;">
+    </div>
+    
+    <div class="container position-relative py-5">
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="/" class="btn btn-outline-light rounded-pill px-4">
+                <i class="fa-solid fa-arrow-left me-2"></i>Back Home
+            </a>
+        </div>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-3">Redefining Student Living</h1>
+                <p class="lead text-white-50 mb-0">StayFinder is on a mission to simplify the search for the perfect student home, making it safe, transparent, and affordable for everyone.</p>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <i class="fa-solid fa-house-circle-check display-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Mission Section -->
+    <div class="row g-5 align-items-center mb-5">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-4">Our Mission</h2>
+            <p class="text-muted lead">We believe that every student deserves a safe and comfortable place to call home during their college years. Navigation through complex PG and Hostel listings shouldn't be a hurdle in your academic journey.</p>
+            <p class="text-muted">StayFinder was born out of the frustration of endless site visits, hidden costs, and unverified listings. We vet every property on our platform to ensure what you see is exactly what you get.</p>
+        </div>
+        <div class="col-md-6">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-4 bg-light rounded-4 shadow-sm h-100 text-center">
+                        <i class="fa-solid fa-shield-halved text-primary fa-3x mb-3"></i>
+                        <h5 class="fw-bold">100% Verified</h5>
+                        <p class="small text-muted mb-0">Every listing is manually checked by our team.</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-4 bg-light rounded-4 shadow-sm h-100 text-center">
+                        <i class="fa-solid fa-bolt text-warning fa-3x mb-3"></i>
+                        <h5 class="fw-bold">Fast Booking</h5>
+                        <p class="small text-muted mb-0">Connect and book in minutes, not days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5 opacity-10">
+
+    <!-- How it Works -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">How StayFinder Works</h2>
+        <p class="text-muted">Three simple steps to finding your next home.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="text-center p-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                    <span class="h4 fw-bold mb-0">1</span>
+                </div>
+                <h5 class="fw-bold">Search</h5>
+                <p class="text-muted">Enter your college name to find verified stays nearby.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center p-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                    <span class="h4 fw-bold mb-0">2</span>
+                </div>
+                <h5 class="fw-bold">Chat</h5>
+                <p class="text-muted">Talk directly with owners to clear your doubts.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center p-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                    <span class="h4 fw-bold mb-0">3</span>
+                </div>
+                <h5 class="fw-bold">Book</h5>
+                <p class="text-muted">Secure your spot with a single click and digital contract.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="bg-dark rounded-4 p-5 text-white text-center mt-5">
+        <h2 class="fw-bold mb-3">Ready to find your stay?</h2>
+        <p class="text-white-50 lead mb-4">Join thousands of students who found their home with StayFinder.</p>
+        <a href="/" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold">Explore Listings</a>
+    </div>
+</div>
+{% endblock %}

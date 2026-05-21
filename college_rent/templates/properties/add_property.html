@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="javascript:history.back()" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Add New Property</h2>
+                        <p class="text-muted">Fill out the details below to list your property.</p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Property Title</label>
+                                {{ form.title }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">College</label>
+                                {{ form.college }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Property Type</label>
+                                {{ form.property_type }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Gender Preference</label>
+                                {{ form.gender_preference }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Food Provided</label>
+                                {{ form.food_type }}
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Total Spaces (Capacity)</label>
+                                {{ form.total_spaces }}
+                                <div class="form-text">Specify total beds/rooms available (e.g. 10 for Hostel, 1 for Home).</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Monthly Rent (₹)</label>
+                                {{ form.rent }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Security Deposit (₹)</label>
+                                {{ form.deposit }}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Full Address</label>
+                                {{ form.address }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Latitude</label>
+                                {{ form.latitude }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Longitude</label>
+                                {{ form.longitude }}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Amenities</label>
+                                {{ form.amenities }}
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Property Images</label>
+                                {{ image_form.image }}
+                                <div class="form-text">You can select multiple images by holding Ctrl (Windows) or Cmd (Mac).</div>
+                            </div>
+                            
+                            <div class="col-12 mb-4">
+                                <div class="form-check">
+                                    {{ form.is_available }}
+                                    <label class="form-check-label fw-bold" for="{{ form.is_available.id_for_label }}">
+                                        Available for Rent Immediately
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3">
+                                    <i class="fa-solid fa-cloud-arrow-up me-2"></i>List Property
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-light rounded-pill px-4 shadow-sm">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card shadow border-0 rounded-4 overflow-hidden p-5">
+                <div class="mb-4">
+                    <div class="bg-success text-white d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm" style="width: 80px; height: 80px;">
+                        <i class="bi bi-check-lg display-4"></i>
+                    </div>
+                </div>
+                
+                <h3 class="fw-bold mb-2">Payment Successful!</h3>
+                <p class="text-muted mb-4">Your booking for <strong>{{ booking.rental_property.title }}</strong> is now confirmed. You can now download your invoice and contract.</p>
+                
+                <div class="bg-light p-4 rounded-4 mb-4 text-start">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Transaction ID:</span>
+                        <span class="fw-bold small">{{ booking.transaction_id }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Amount Paid:</span>
+                        <span class="fw-bold small">₹{{ booking.total_amount }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted small">Date:</span>
+                        <span class="fw-bold small">{{ booking.payment_date|date:"F j, Y, g:i a" }}</span>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-3">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <a href="{% url 'bookings:download_invoice' booking.id %}" class="btn btn-success w-100 rounded-3 py-3">
+                                <i class="bi bi-receipt me-2"></i> Invoice
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="{% url 'bookings:download_contract' booking.id %}" class="btn btn-primary w-100 rounded-3 py-3">
+                                <i class="bi bi-file-earmark-pdf me-2"></i> Contract
+                            </a>
+                        </div>
+                    </div>
+                    <a href="{% url 'bookings:my_bookings' %}" class="btn btn-outline-dark rounded-3 py-3">
+                        Back to My Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
